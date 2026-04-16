@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding: 0px;
+    background-color: #f4f4f4;
+}
+
+/* ---------------- HEADER ---------------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #272727;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    position: sticky;
+    top: 0px;
+    z-index: 9999;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header h1{
+    margin: 0;
+    font-size: 22px;
+    color: white;
+}
+
+/* ---------------- ADMIN NAV ---------------- */
+.admin-nav {
+    display: flex;
+    gap: 14px;
+}
+
+.admin-nav a {
+    color: #ADADAD;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.admin-nav a:hover {
+    background: #383838;
+    color: #ffffff;
+}
+
+.admin-nav a.active {
+    background: #1261FF;
+    color: white;
+}
+
+/* ---------------- GRID / CARDS ---------------- */
+.grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card{
+    background-color: #383838;
+    color: #fff;
+    opacity: 80%;
+    border-radius: 8px;
+    box-shadow: 0px 4px 15px black;
+    padding: 20px;
+    text-align: center;
+}
+
+/* ---------------- SEARCH + SECTION ---------------- */
+.section-header{
+    margin: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-box input {
+  width: 260px;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #ADADAD;
+  outline: none;
+}
+
+.search-box button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ADADAD;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background-color: #6b6b6b;
+}
+
+.search-box a {
+  font-size: 14px;
+  color: #3c00ff;
+  text-decoration: none;
+}
+
+/* ---------------- TABLE ---------------- */
+table {
+  margin: 15px;
+  width: calc(100% - 30px);
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+th {
+  background: #cacaca;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #f9fbfd;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.btn {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-right: 6px;
+  font-size: 13px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.btn.approve { background: #1261FF; }
+.btn.reject  { background: #FF7577; }
+.btn.delete  { background: #FF0000; }
+
+/* ---------------- MOBILE ---------------- */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-nav {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .search-box input,
+  .search-box button {
+    width: 100%;
+  }
+}
+</style>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+  <div class="header-left">
+    <h1>Admin Dashboard</h1>
+
+    <!--  ADMIN NAV -->
+    <div class="admin-nav">
+      <a href="{% url 'admin_dashboard' %}"
+         class="{% if request.path == '/admin-dashboard/' %}active{% endif %}">
+          Doctors
+      </a>
+
+      <a href="{% url 'admin_payments' %}"
+         class="{% if request.path == '/admin/payments/' %}active{% endif %}">
+          Payments
+      </a>
+
+      <a href="{% url 'admin_refunds' %}"
+         class="{% if request.path == '/admin/refunds/' %}active{% endif %}">
+          Refunds
+      </a>
+    </div>
+  </div>
+
+  <a href="{% url 'admin_logout' %}" style="color:#fff;">Logout</a>
+</div>
+
+<!-- ================= STATS ================= -->
+<div class="grid">
+  <div class="card">
+    <h3>Total Users</h3>
+    <p>{{ total_users }}</p>
+  </div>
+  <div class="card">
+    <h3>Total Doctors</h3>
+    <p>{{ total_doctors }}</p>
+  </div>
+  <div class="card">
+    <h3>Approved Doctors</h3>
+    <p>{{ approved_doctors_count }}</p>
+  </div>
+</div>
+
+<!-- ================= DOCTORS ================= -->
+<div class="section-header">
+  <h2>All Doctors</h2>
+
+  <form method="get" class="search-box">
+    <input
+      type="text"
+      name="q"
+      placeholder="Search username or doctor ID"
+      value="{{ search_query }}"
+    />
+    <button type="submit">Search</button>
+
+    {% if search_query %}
+      <a href="{% url 'admin_dashboard' %}">Clear</a>
+    {% endif %}
+  </form>
+</div>
+
+<table>
+  <tr>
+    <th>Username</th>
+    <th>Doctor ID</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+
+  {% for d in all_doctors %}
+  <tr>
+    <td>{{ d.user.username }}</td>
+    <td>{{ d.doctor_id|default:"—" }}</td>
+    <td>
+      {% if d.is_doctor_approved %}
+        Approved
+      {% else %}
+        ⏳ Pending
+      {% endif %}
+    </td>
+    <td>
+      {% if not d.is_doctor_approved %}
+        <a class="btn approve" href="{% url 'approve_doctor' d.id %}">Approve</a>
+        <a class="btn reject" href="{% url 'reject_doctor' d.id %}">Reject</a>
+      {% endif %}
+      <a class="btn delete"
+         href="{% url 'delete_doctor' d.id %}"
+         onclick="return confirm('Delete this doctor permanently?');">
+         Delete
+      </a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="4" style="text-align:center; padding:20px;">
+      No doctors found
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>

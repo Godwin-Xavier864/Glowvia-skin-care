@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Profile | GlowGuide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B7DFF;
+            --primary-light: #9E91FF;
+            --primary-dark: #7A6AEB;
+            --secondary: #FF9CDA;
+            --accent: #FFD166;
+            --text-dark: #333344;
+            --text-light: #6D6D8A;
+            --bg-light: #F9F7FF;
+            --bg-white: #FFFFFF;
+            --success: #4ECB71;
+            --warning: #FF9F43;
+            --error: #FF6B6B;
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .profile-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .profile-title {
+            flex: 1;
+        }
+
+        .profile-title h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .profile-title p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .message-success {
+            background: rgba(78, 203, 113, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(78, 203, 113, 0.3);
+        }
+
+        .message-error {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 20px;
+            background: var(--bg-light);
+            border: 2px dashed #D1C8FF;
+            border-radius: var(--radius);
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .file-label:hover {
+            border-color: var(--primary);
+            background: rgba(139, 125, 255, 0.05);
+        }
+
+        .file-label i {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .file-name {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-top: 8px;
+            display: none;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1px solid #E5E5F0;
+            border-radius: var(--radius);
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--bg-white);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 125, 255, 0.2);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .skin-type-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #F0F0F5;
+        }
+
+        .skin-type-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .skin-type-title {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .detect-btn {
+            background: linear-gradient(135deg, var(--secondary), #FF7BC8);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .detect-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 156, 218, 0.3);
+        }
+
+        .skin-type-result {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: var(--radius);
+            background: rgba(139, 125, 255, 0.05);
+            border: 1px solid rgba(139, 125, 255, 0.2);
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        .skin-type-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .skin-type-text {
+            flex: 1;
+        }
+
+        .skin-type-text h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .skin-type-text p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .analysis-progress {
+            height: 6px;
+            background: #F0F0F5;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 125, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 125, 255, 0.4);
+        }
+
+        .back-btn {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            box-shadow: var(--shadow);
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 15px;
+            }
+            
+            .profile-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <div class="logo">
+                <i class="fas fa-spa"></i>
+                <span>GlowGuide</span>
+            </div>
+            <div class="user-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="profile-title">
+                    <h2>Update Your Skin Profile</h2>
+                    <p>Keep your skincare data up to date</p>
+                </div>
+            </div>
+
+            {% if message %}
+            <div class="message message-success">
+                <i class="fas fa-check-circle"></i>
+                {{ message }}
+            </div>
+            {% endif %}
+            
+            {% if error %}
+            <div class="message message-error">
+                <i class="fas fa-exclamation-circle"></i>
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label class="form-label" for="skin_image">Upload Skin Image</label>
+                    <div class="file-upload">
+                        <input type="file" name="skin_image" id="skin_image" class="file-input" accept="image/*">
+                        <label class="file-label" for="skin_image">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Click to upload or drag and drop</span>
+                        </label>
+                    </div>
+                    <div class="file-name" id="file-name"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="skin_condition">Skin Condition</label>
+                    <input type="text" name="skin_condition" id="skin_condition" class="form-input" value="{{ profile.skin_condition }}" placeholder="Describe your current skin condition">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="additional_info">Additional Information</label>
+                    <textarea name="additional_info" id="additional_info" class="form-textarea" placeholder="Any additional details about your skin, allergies, or concerns">{{ profile.additional_info }}</textarea>
+                </div>
+
+                <div class="skin-type-section">
+                    <div class="skin-type-header">
+                        <span class="skin-type-title">Skin Type Analysis</span>
+                        <button type="button" id="detect-skin-type" class="detect-btn">
+                            <i class="fas fa-magic"></i> Detect Skin Type
+                        </button>
+                    </div>
+                    
+                    <div class="analysis-progress" id="analysis-progress">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    
+                    <div class="skin-type-result" id="skin-type-result">
+                        <div class="skin-type-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="skin-type-text">
+                            <h4>Your Skin Type: <span id="detected-skin-type">Normal</span></h4>
+                            <p>Based on our analysis of your skin image and information</p>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="skin_type">Detected Skin Type</label>
+                        <input type="text" name="skin_type" id="skin_type" class="form-input" value="{{ profile.skin_type }}" readonly>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </form>
+            
+            <a href="{% url 'home' %}" class="btn back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // File upload display
+            const fileInput = document.getElementById('skin_image');
+            const fileName = document.getElementById('file-name');
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    fileName.textContent = this.files[0].name;
+                    fileName.style.display = 'block';
+                } else {
+                    fileName.style.display = 'none';
+                }
+            });
+            
+            // Skin type detection
+            const detectBtn = document.getElementById('detect-skin-type');
+            const skinTypeResult = document.getElementById('skin-type-result');
+            const detectedSkinType = document.getElementById('detected-skin-type');
+            const skinTypeInput = document.getElementById('skin_type');
+            const analysisProgress = document.getElementById('analysis-progress');
+            const progressBar = document.getElementById('progress-bar');
+            
+            // Possible skin types for simulation
+            const skinTypes = [
+                { type: "Normal", description: "Well-balanced skin with few concerns" },
+                { type: "Dry", description: "Skin that lacks moisture and may feel tight" },
+                { type: "Oily", description: "Skin that produces excess sebum, often shiny" },
+                { type: "Combination", description: "Mix of oily and dry areas, typically oily T-zone" },
+                { type: "Sensitive", description: "Skin that reacts easily to products or environment" }
+            ];
+            
+            detectBtn.addEventListener('click', function() {
+                // Show progress bar
+                analysisProgress.style.display = 'block';
+                progressBar.style.width = '0%';
+                
+                // Reset and hide previous result
+                skinTypeResult.style.display = 'none';
+                
+                // Simulate analysis progress
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 15;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        
+                        // Show result after progress completes
+                        setTimeout(() => {
+                            analyzeSkinType();
+                        }, 500);
+                    }
+                    progressBar.style.width = progress + '%';
+                }, 200);
+            });
+            
+            function analyzeSkinType() {
+                // Get form values for simulation
+                const condition = document.getElementById('skin_condition').value.toLowerCase();
+                const additionalInfo = document.getElementById('additional_info').value.toLowerCase();
+                
+                // Simple simulation logic based on text input
+                let selectedType;
+                
+                if (condition.includes('dry') || additionalInfo.includes('dry')) {
+                    selectedType = skinTypes[1]; // Dry
+                } else if (condition.includes('oil') || additionalInfo.includes('oil') || additionalInfo.includes('shine')) {
+                    selectedType = skinTypes[2]; // Oily
+                } else if (condition.includes('combination') || additionalInfo.includes('combination') || 
+                          (condition.includes('oily') && condition.includes('dry'))) {
+                    selectedType = skinTypes[3]; // Combination
+                } else if (condition.includes('sensitive') || additionalInfo.includes('sensitive') || 
+                          condition.includes('redness') || condition.includes('irritat')) {
+                    selectedType = skinTypes[4]; // Sensitive
+                } else {
+                    // Random selection for demo purposes
+                    selectedType = skinTypes[Math.floor(Math.random() * skinTypes.length)];
+                }
+                
+                // Update the UI with the result
+                detectedSkinType.textContent = selectedType.type;
+                skinTypeInput.value = selectedType.type;
+                
+                // Show the result with animation
+                skinTypeResult.style.display = 'flex';
+                
+                // Add pulse animation to the button
+                detectBtn.classList.add('pulse');
+                setTimeout(() => {
+                    detectBtn.classList.remove('pulse');
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

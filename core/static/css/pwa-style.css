@@ -1,0 +1,73 @@
+/* Install Button */
+#installButton {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background-color: #4f46e5;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 1000;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#installButton:hover {
+    background-color: #3730a3;
+    transform: translateY(-2px);
+}
+
+/* Offline Indicator */
+.offline-indicator {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ef4444;
+    color: white;
+    text-align: center;
+    padding: 8px 0;
+    font-weight: 500;
+    font-size: 14px;
+    z-index: 1001;
+}
+
+body.offline .offline-indicator {
+    display: block;
+}
+
+/* Smooth page transition */
+.page-transition {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Navbar styling */
+.navbar {
+    background-color: #4f46e5;
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .nav-links .nav-link {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar .nav-links .nav-link:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctors</title>
+</head>
+<body>
+
+<h2>Available Doctors</h2>
+
+{% if doctors %}
+    <ul>
+    {% for doc in doctors %}
+        <li style="margin-bottom: 10px;">
+            <b>{{ doc.user.username }}</b> (ID: {{ doc.doctor_id }})  
+            <a href="/chat/{{ doc.user.id }}/" 
+               style="margin-left: 20px; padding: 6px 10px; background: #4CAF50; color: white; text-decoration: none; border-radius: 6px;">
+               Chat
+            </a>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No doctors available.</p>
+{% endif %}
+
+</body>
+</html>

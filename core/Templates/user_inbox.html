@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Chats</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+
+<h4 class="mb-3">My Chats with Doctors</h4>
+
+{% if conversations %}
+    <div class="list-group">
+        {% for c in conversations %}
+            <a href="{% url 'chat_room' c.doctor.id %}"
+               class="list-group-item list-group-item-action">
+                <div class="d-flex justify-content-between">
+                    <strong>Dr. {{ c.doctor.username }}</strong>
+                    <small>{{ c.last_time|date:"d M Y H:i" }}</small>
+                </div>
+                <div class="text-muted">
+                    {{ c.last_message|truncatechars:60 }}
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No conversations yet.</p>
+{% endif %}
+
+<a href="{% url 'home' %}" class="btn btn-secondary mt-3">Back</a>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Refund Requests</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    padding: 0px;
+    background-color: #f4f4f4;
+}
+
+/* ---------------- HEADER ---------------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #272727;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    position: sticky;
+    top: 0px;
+    z-index: 9999;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header h1{
+    margin: 0;
+    font-size: 22px;
+    color: white;
+}
+
+/* ---------------- ADMIN NAV ---------------- */
+.admin-nav {
+    display: flex;
+    gap: 14px;
+}
+
+.admin-nav a {
+    color: #ADADAD;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.admin-nav a:hover {
+    background: #383838;
+    color: #ffffff;
+}
+
+.admin-nav a.active {
+    background: #1261FF;
+    color: white;
+}
+
+/* ---------------- SECTION ---------------- */
+.section-header{
+    margin: 15px;
+}
+
+.section-header h2{
+    margin: 0;
+}
+
+/* ---------------- TABLE ---------------- */
+table {
+  margin: 15px;
+  width: calc(100% - 30px);
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+th {
+  background: #cacaca;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #f9fbfd;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.btn {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-right: 6px;
+  font-size: 13px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.btn.approve { background: #1261FF; }
+.btn.reject  { background: #FF7577; }
+
+/* ---------------- STATUS COLORS ---------------- */
+.status.pending { color: orange; font-weight: bold; }
+.status.approved { color: green; font-weight: bold; }
+.status.rejected { color: red; font-weight: bold; }
+
+/* ---------------- MOBILE ---------------- */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-nav {
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+</style>
+
+<!-- ================= HEADER ================= -->
+<div class="header">
+  <div class="header-left">
+    <h1>Admin Dashboard</h1>
+
+    <div class="admin-nav">
+      <a href="{% url 'admin_dashboard' %}"
+         class="{% if request.path == '/admin-dashboard/' %}active{% endif %}">
+         Doctors
+      </a>
+
+      <a href="{% url 'admin_payments' %}"
+         class="{% if request.path == '/admin/payments/' %}active{% endif %}">
+          Payments
+      </a>
+
+      <a href="{% url 'admin_refunds' %}"
+         class="{% if request.path == '/admin/refunds/' %}active{% endif %}">
+          Refunds
+      </a>
+    </div>
+  </div>
+
+  <a href="{% url 'admin_logout' %}" style="color:#fff;">Logout</a>
+</div>
+
+<!-- ================= REFUNDS SECTION ================= -->
+<div class="section-header">
+  <h2>Refund Requests</h2>
+</div>
+
+<table>
+<tr>
+    <th>User</th>
+    <th>Reason</th>
+    <th>Image Proof</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Actions</th>
+</tr>
+
+{% for refund in refunds %}
+<tr>
+    <td>{{ refund.user.username }}</td>
+    <td>{{ refund.reason }}</td>
+    <td>
+        {% if refund.image_proof %}
+            <a href="{{ refund.image_proof.url }}" target="_blank">View Proof</a>
+        {% else %}
+            No Image
+        {% endif %}
+    </td>
+    <td>
+        <span class="status {{ refund.status }}">
+            {{ refund.status|title }}
+        </span>
+    </td>
+    <td>{{ refund.created_at }}</td>
+    <td>
+        {% if refund.status == "pending" %}
+            <a class="btn approve"
+               href="{% url 'approve_refund' refund.id %}">
+               Approve
+            </a>
+
+            <a class="btn reject"
+               href="{% url 'reject_refund' refund.id %}">
+               Reject
+            </a>
+        {% else %}
+            Processed
+        {% endif %}
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6" style="text-align:center; padding:20px;">
+        No refund requests found.
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

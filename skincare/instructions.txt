@@ -1,0 +1,10 @@
+daphne -p 8000 skincare.asgi:application
+
+for api to work use 
+daphne -b 0.0.0.0 -p 8000 skincare.asgi:application
+
+
+requirements
+
+pip install agora-token-builder
+

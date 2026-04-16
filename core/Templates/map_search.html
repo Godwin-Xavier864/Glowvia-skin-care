@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>🌍 Find Nearby Places</h2>
+<p>Search for hospitals, pharmacies, etc.</p>
+
+<input type="text" id="query" placeholder="Type (e.g., hospital, pharmacy)" />
+<button onclick="searchPlaces()">Search</button>
+
+<div id="map" style="height: 500px; margin-top: 20px;"></div>
+<ul id="results"></ul>
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+
+<script>
+let map, userMarker;
+
+function initMap(lat, lon) {
+    map = L.map('map').setView([lat, lon], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    userMarker = L.marker([lat, lon]).addTo(map).bindPopup("📍You are here").openPopup();
+}
+
+function getUserLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            pos => initMap(pos.coords.latitude, pos.coords.longitude),
+            () => { alert("Location permission denied. Using default (New Delhi)."); initMap(28.6139, 77.2090); }
+        );
+    } else { initMap(28.6139, 77.2090); }
+}
+
+async function searchPlaces() {
+    const query = document.getElementById("query").value || "hospital";
+    const center = map.getCenter();
+    const lat = center.lat;
+    const lon = center.lng;
+
+    document.getElementById("results").innerHTML = "<li>🔍 Searching nearby...</li>";
+
+    const response = await fetch("", {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "X-CSRFToken": "{{ csrf_token }}"},
+        body: JSON.stringify({query, lat, lon})
+    });
+    const data = await response.json();
+
+    document.getElementById("results").innerHTML = "";
+    if (data.results && data.results.length > 0) {
+        data.results.forEach(p => {
+            const item = document.createElement("li");
+            item.innerHTML = `
+                <b>${p.name}</b><br>
+                📞 ${p.phone || 'N/A'}<br>
+                🌐 ${p.website !== 'N/A' ? `<a href="${p.website}" target="_blank">${p.website}</a>` : 'N/A'}<br>
+                🕓 ${p.hours || 'N/A'}
+            `;
+            document.getElementById("results").appendChild(item);
+
+            L.marker([p.lat, p.lon])
+                .addTo(map)
+                .bindPopup(`<b>${p.name}</b><br>
+                    📞 ${p.phone || 'N/A'}<br>
+                    🌐 ${p.website !== 'N/A' ? `<a href='${p.website}' target='_blank'>Website</a>` : 'N/A'}<br>
+                    🕓 ${p.hours || 'N/A'}`);
+        });
+    } else {
+        document.getElementById("results").innerHTML = "<li>No results found nearby.</li>";
+    }
+}
+
+getUserLocation();
+</script>
+{% endblock %}

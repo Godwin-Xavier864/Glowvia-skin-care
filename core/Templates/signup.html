@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+</head>
+<body>
+    <h2>Signup</h2>
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+
+    <!-- Important: action points to the signup URL -->
+    <form method="POST" action="{% url 'signup' %}">
+        {% csrf_token %}
+        <input type="text" name="username" placeholder="Username" required><br>
+        <input type="email" name="email" placeholder="Email" required><br>
+        <input type="password" name="password" placeholder="Password" required><br>
+
+        <!-- Hidden location field -->
+        <input type="hidden" name="location" id="location">
+
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <script>
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                document.getElementById("location").value =
+                    position.coords.latitude + "," + position.coords.longitude;
+            });
+        }
+    </script>
+</body>
+</html>

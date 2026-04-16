@@ -1,0 +1,18 @@
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; background: #f9f9f9; padding: 25px; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
+    <h2 style="text-align:center; margin-bottom: 20px;">My Profile</h2>
+
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+        <p><b>Username:</b> {{ profile.user.username }}</p>
+        <p><b>Email:</b> {{ profile.user.email }}</p>
+        <p><b>Location:</b> {{ profile.location }}</p>
+        <p><b>Skin Type:</b> {{ profile.skin_type }}</p>
+        <p><b>Skin Condition:</b> {{ profile.skin_condition }}</p>
+        <p><b>Additional Info:</b> {{ profile.additional_info }}</p>
+    </div>
+
+    <a href="{% url 'profile_update' %}" style="margin-top: 20px; display: inline-block; background: #007bff; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none;">
+        Edit Profile
+    </a>
+</div>
+{% endblock %}

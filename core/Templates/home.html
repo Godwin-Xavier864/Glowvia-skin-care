@@ -1,0 +1,538 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowGuide | Your Skincare Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B7DFF;
+            --primary-light: #9E91FF;
+            --primary-dark: #7A6AEB;
+            --secondary: #FF9CDA;
+            --accent: #FFD166;
+            --text-dark: #333344;
+            --text-light: #6D6D8A;
+            --bg-light: #F9F7FF;
+            --bg-white: #FFFFFF;
+            --success: #4ECB71;
+            --warning: #FF9F43;
+            --error: #FF6B6B;
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .welcome-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .welcome-card h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .welcome-card p {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .location-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .location-card i {
+            font-size: 24px;
+        }
+
+        .location-text {
+            flex: 1;
+        }
+
+        .location-text h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .location-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .notification-card {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .notification-header i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .notification-status {
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .status-enabled {
+            background-color: rgba(78, 203, 113, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(78, 203, 113, 0.3);
+        }
+
+        .status-disabled {
+            background-color: rgba(255, 107, 107, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 125, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 125, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--secondary), #FF7BC8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 156, 218, 0.3);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 156, 218, 0.4);
+        }
+
+        .logout-btn {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--error);
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .featured-section {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .feature-item {
+            background: var(--bg-white);
+            border-radius: var(--radius);
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 20px;
+            color: white;
+        }
+
+        .feature-1 .feature-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        }
+
+        .feature-2 .feature-icon {
+            background: linear-gradient(135deg, var(--secondary), #FF7BC8);
+        }
+
+        .feature-3 .feature-icon {
+            background: linear-gradient(135deg, var(--accent), #FFB84D);
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--error);
+            position: absolute;
+            top: -3px;
+            right: -3px;
+        }
+
+        .badge {
+            position: relative;
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 15px;
+            }
+            
+            .welcome-card {
+                padding: 25px;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <div class="logo">
+                <i class="fas fa-spa"></i>
+                <span>GlowGuide</span>
+            </div>
+            <div class="user-avatar badge">
+                {{ request.user.username|first|upper }}
+                <div class="notification-dot"></div>
+            </div>
+        </div>
+
+        <div class="welcome-card">
+            <h2>Welcome back, {{ request.user.username }}! 👋</h2>
+            <p>Ready to continue your skincare journey? Check your routine and get personalized tips.</p>
+            <div class="action-buttons">
+                <a href="{% url 'chatbot' %}" class="btn btn-primary">
+                    <i class="fas fa-robot"></i> AI Skincare Assistant
+                </a>
+                <button id="self-push-btn" class="btn btn-accent">
+                    <i class="fas fa-bell"></i> Test Notifications
+                </button>
+            </div>
+            <button id="enable-notifications" class="btn btn-secondary" style="width: 100%;">
+                <i class="fas fa-bell"></i> Enable Push Notifications
+            </button>
+        </div>
+
+        {% if location %}
+        <div class="location-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="location-text">
+                <h3>Your Location</h3>
+                <p>{{ location }}</p>
+            </div>
+        </div>
+        {% else %}
+        <div class="location-card" style="background: linear-gradient(135deg, #FF9F43, #FFB84D);">
+            <i class="fas fa-exclamation-triangle"></i>
+            <div class="location-text">
+                <h3>Location Not Set</h3>
+                <p>Set your location for personalized skincare advice</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="notification-card">
+            <div class="notification-header">
+                <i class="fas fa-bell"></i>
+                <h3>Notification Status</h3>
+            </div>
+            <div id="notification-status" class="notification-status status-disabled">
+                <i class="fas fa-info-circle"></i>
+                <span>Push notifications: Checking...</span>
+            </div>
+            <p style="font-size: 14px; color: var(--text-light);">
+                Get reminders for your skincare routine, product recommendations, and personalized tips.
+            </p>
+        </div>
+
+        <div class="featured-section">
+            <h3 class="section-title">Skincare Features</h3>
+            <div class="feature-grid">
+                <div class="feature-item feature-1">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <p>Routine Tracker</p>
+                </div>
+                <div class="feature-item feature-2">
+                    <div class="feature-icon">
+                        <i class="fas fa-pump-soap"></i>
+                    </div>
+                    <p>Product Analyzer</p>
+                </div>
+                <div class="feature-item feature-3">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <p>UV Index Alert</p>
+                </div>
+            </div>
+        </div>
+
+        <a href="{% url 'logout' %}" class="btn logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <!-- Firebase scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
+    <script src="{% static 'firebase-messaging-sw.js' %}"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAx7EGiyFiTCCC5OmpKAc3oqLUP88wN3bA",
+            authDomain: "skincare-c1767.firebaseapp.com",
+            projectId: "skincare-c1767",
+            storageBucket: "skincare-c1767.firebasestorage.app",
+            messagingSenderId: "694572202071",
+            appId: "1:694572202071:web:4d1f7146bf4418da598b12"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const messaging = firebase.messaging();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register("{% static 'firebase-messaging-sw.js' %}")
+            .then(registration => {
+                console.log("Service Worker registered:", registration);
+                messaging.useServiceWorker(registration);
+            })
+            .catch(err => console.error("Service Worker registration failed:", err));
+        }
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== "") {
+                document.cookie.split(";").forEach(cookie => {
+                    cookie = cookie.trim();
+                    if (cookie.startsWith(name + "=")) cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                });
+            }
+            return cookieValue;
+        }
+
+        async function enablePushNotifications() {
+            try {
+                const permission = await Notification.requestPermission();
+                if (permission !== "granted") {
+                    alert("Notification permission denied");
+                    return;
+                }
+
+                const token = await messaging.getToken({
+                    vapidKey: "BPB9ZEEd3IpvYGbXjuMoWyUCCOb3ab11e5FDEa1PFS3_KWLn5rkxrkYlYP2s16RF3KVBQuPz4vLiNAzX8iTB6"
+                });
+
+                console.log("FCM Token:", token);
+
+                const response = await fetch("{% url 'save_subscription' %}", {
+                    method: "POST",
+                    headers: { 
+                        "Content-Type": "application/json", 
+                        "X-CSRFToken": getCookie("csrftoken") 
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({ token })
+                });
+
+                if (response.ok) {
+                    updateNotificationStatus('Push notifications enabled successfully!', 'enabled');
+                } else {
+                    updateNotificationStatus('Failed to save subscription', 'disabled');
+                }
+            } catch (err) {
+                console.error("Error enabling push notifications:", err);
+                updateNotificationStatus('Error setting up notifications', 'disabled');
+            }
+        }
+
+        function updateNotificationStatus(message, status) {
+            const statusElement = document.getElementById("notification-status");
+            statusElement.innerHTML = `<i class="fas fa-${status === 'enabled' ? 'check-circle' : 'exclamation-circle'}"></i> <span>${message}</span>`;
+            statusElement.className = `notification-status status-${status}`;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("enable-notifications").addEventListener("click", enablePushNotifications);
+
+            document.getElementById("self-push-btn").addEventListener("click", async () => {
+                try {
+                    const response = await fetch("{% url 'send_push' %}", {
+                        method: "POST",
+                        headers: { 
+                            "Content-Type": "application/json", 
+                            "X-CSRFToken": getCookie("csrftoken") 
+                        },
+                        credentials: "include"
+                    });
+                    const data = await response.json();
+                    alert(data.message || "Test notification sent!");
+                } catch (err) {
+                    console.error(err);
+                    alert("Failed to send test notification.");
+                }
+            });
+
+            messaging.onMessage(payload => {
+                console.log('Foreground message:', payload);
+                alert(payload.notification?.title + "\n" + payload.notification?.body);
+            });
+        });
+    </script>
+</body>
+</html>

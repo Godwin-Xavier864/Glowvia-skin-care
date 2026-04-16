@@ -1,0 +1,28 @@
+{% block content %}
+<div style="max-width: 400px; margin: 50px auto; padding: 30px; background: #f9f9f9; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
+    <h2 style="text-align:center; margin-bottom: 20px;">Doctor Login</h2>
+
+    {% if error %}
+        <p style="color: red; background: #ffebee; padding: 10px; border-radius: 5px;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button type="submit" style="margin-top: 20px; background: #28a745; color: white; padding: 10px; border: none; border-radius: 8px; cursor: pointer;">
+            Login
+        </button>
+    </form>
+
+    <p style="text-align:center; margin-top: 15px;">
+        Don't have an account? <a href="{% url 'doctor_signup' %}">Sign up here</a>.
+    </p>
+</div>
+{% endblock %}

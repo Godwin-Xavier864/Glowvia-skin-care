@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>L.A. B.E.A.U. Chatbot</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .chat-container {
+            background: #ffffff;
+            width: 450px;
+            max-width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #ff7eb9, #ff758c);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .chat-subtitle {
+            font-size: 12px;
+            font-weight: 400;
+            margin-top: 5px;
+            color: #f8e1f0;
+        }
+
+        #chatbox {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #fef6f9;
+        }
+
+        .user, .bot {
+            margin: 10px 0;
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .user {
+            background: #d7e9ff;
+            align-self: flex-end;
+            color: #003366;
+        }
+
+        .bot {
+            background: #ffe4f0;
+            align-self: flex-start;
+            color: #990033;
+        }
+
+        #inputArea {
+            display: flex;
+            border-top: 1px solid #eee;
+        }
+
+        #userInput {
+            flex: 1;
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            border-radius: 0;
+            outline: none;
+        }
+
+        #sendBtn {
+            background: linear-gradient(90deg, #ff7eb9, #ff758c);
+            border: none;
+            color: white;
+            padding: 0 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #sendBtn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            G.L.O.V.I.A
+            <div class="chat-subtitle">Guided Learning for Optimal Visual & Intelligent Assistance</div>
+        </div>
+        <div id="chatbox"></div>
+        <div id="inputArea">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button id="sendBtn" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // --- CSRF helper ---
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== "") {
+                const cookies = document.cookie.split(";");
+                for (let cookie of cookies) {
+                    cookie = cookie.trim();
+                    if (cookie.startsWith(name + "=")) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        const csrftoken = getCookie("csrftoken");
+
+        async function sendMessage() {
+            const userInput = document.getElementById("userInput").value;
+            if (!userInput.trim()) return;
+
+            // Show user message
+            document.getElementById("chatbox").innerHTML += `<div class="user"><b>You:</b> ${userInput}</div>`;
+
+            try {
+                // Send request to backend with CSRF token
+                const response = await fetch("", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": csrftoken
+                    },
+                    body: JSON.stringify({ userInput })
+                });
+
+                const data = await response.json();
+                if (data.response) {
+                    document.getElementById("chatbox").innerHTML += `<div class="bot"><b>L.A. B.E.A.U.:</b> ${data.response}</div>`;
+                } else {
+                    document.getElementById("chatbox").innerHTML += `<div class="bot"><b>L.A. B.E.A.U.:</b> Error: ${data.error}</div>`;
+                }
+            } catch (err) {
+                document.getElementById("chatbox").innerHTML += `<div class="bot"><b>L.A. B.E.A.U.:</b> Network error.</div>`;
+            }
+
+            document.getElementById("userInput").value = "";
+            document.getElementById("chatbox").scrollTop = document.getElementById("chatbox").scrollHeight;
+        }
+    </script>
+</body>
+</html>

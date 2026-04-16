@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin – Payments</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f6f7fb;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,.05);
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    th {
+      background: #f1f1f1;
+    }
+    .valid {
+      color: green;
+      font-weight: bold;
+    }
+    .expired {
+      color: red;
+      font-weight: bold;
+    }
+    .top-bar {
+      margin-bottom: 15px;
+    }
+    a {
+      text-decoration: none;
+      color: #007bff;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <a href="{% url 'admin_dashboard' %}">← Back to Dashboard</a>
+</div>
+
+<h2>💳 Doctor Access Payments</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>User</th>
+      <th>Amount</th>
+      <th>Paid At</th>
+      <th>Expires At</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in payments %}
+    <tr>
+      <td>{{ p.user.username }}</td>
+      <td>₹{{ p.amount }}</td>
+      <td>{{ p.paid_at|date:"Y-m-d H:i" }}</td>
+      <td>{{ p.expires_at|date:"Y-m-d H:i" }}</td>
+      <td>
+        {% if p.is_valid %}
+          <span class="valid">Active</span>
+        {% else %}
+          <span class="expired">Expired</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5">No payments found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</body>
+</html>
